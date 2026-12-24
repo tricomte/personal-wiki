@@ -1,19 +1,15 @@
-# Personal wiki — index
+# Index
 
-Sample knowledge base demonstrating an LLM-maintained markdown wiki. **Content here is illustrative only** (no real contacts or employers).
+Every page, one line each. The pages here are made up, to show the format.
 
-**Last updated**: 2026-04-07
+## People
 
----
+* [Alex Rivera](wiki/people/alex-rivera.md): founder met at a conference, wants an intro to fintech teams
 
 ## Projects
 
-- [Demo SaaS launch](wiki/demo-saas.md) — Fictional product used to show how I track GTM experiments.
-
-## Network (synthetic)
-
-- [Example conference cohort](wiki/example-cohort.md) — How I bucket people after a multi-day event.
+* [Demo SaaS](wiki/projects/demo-saas.md): positioning and first experiments
 
 ## Systems
 
-- [CRM + wiki loop](wiki/crm-wiki-loop.md) — How calendar, messaging exports, and Notion tie back to this wiki.
+* [CRM and wiki loop](wiki/systems/crm-wiki-loop.md): what goes in the CRM, what goes here

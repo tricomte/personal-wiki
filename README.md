@@ -1,33 +1,62 @@
-# Personal wiki (LLM-maintained)
+# Personal wiki
 
-Forked in spirit from [Karpathy’s LLM Wiki gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)—a markdown knowledge base the model keeps current by ingesting `raw/` sources and updating interlinked pages under `wiki/`.
+A knowledge base that my agents write and I read. It started from [Andrej Karpathy's LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), and I've run my life and my work on it since April 2026.
 
-This repository is a **clean, public sample** of that workflow. My private notes live elsewhere; what you see here is representative structure and synthetic examples you can copy.
+This is the template. The rules in [AGENTS.md](AGENTS.md) and the notes in [knowledge/](knowledge) come from my real setup, without what's private. The people, the project and the sources are made up.
 
-## What I changed vs the gist
+## Why
 
-- **Concrete folder layout**: `index.md` (table of contents), `log.md` (ingestion changelog), `raw/` (inputs), `wiki/` (compiled pages).
-- **Example pages** showing how I categorize network, projects, and systems—without real PII.
-- **Automation**: I use the same loop Karpathy describes (drop exports → LLM summarizes → wiki updates), wired to my own tools.
+I run 15 to 20 agent sessions a day. A new session starts from zero, and I don't want to explain twice who someone is, what we decided in October, or how I like a review. So they write it down, and the next one reads it.
 
-## My workflow
+On December 23, 2026, mine holds:
 
-1. Drop new exports, PDFs, or notes into `raw/` (or point the agent at a path on disk).
-2. Run an LLM session with the gist-style instructions: merge facts, dedupe entities, add backlinks.
-3. Review `log.md` for what changed, then skim `index.md` for navigation.
-4. Promote stable facts into `wiki/` pages; keep `raw/` as provenance.
+| What | How many |
+|---|---|
+| Pages about people, projects and systems | 74 |
+| Sources | 2,000+ |
+| Notes on how to work with me and on our product | 613, of which 211 are corrections |
+| Operations in the log since April | 3,500+ |
 
-## Repo layout
+## Two kinds of memory
 
-```
-.
-├── README.md
-├── index.md
-├── log.md
-├── raw/           # source drops (empty in this sample)
-└── wiki/          # compiled markdown pages
-```
+| | [wiki/](wiki) | [knowledge/](knowledge) |
+|---|---|---|
+| Holds | Facts: people, projects, decisions | How to work: my corrections, what broke, how a tool really behaves |
+| Written when | A source arrives, or a question gives an answer worth keeping | I correct an agent, or it learns something the hard way |
+| Read | On demand, starting from [index.md](index.md) | The [index](knowledge/MEMORY.md) loads in every session, a note opens when it matters |
 
-## License
+A correction becomes a file with three parts: the rule, **why** (what happened, with the date) and **how to apply** it. The why is what lets an agent judge a case the rule didn't think of. Real ones: [a simple question gets a simple answer](knowledge/simple-question-simple-true-answer.md), [reviews say Keep, Edit or Add](knowledge/reviews-keep-edit-add-only.md), [beef up means precision](knowledge/beef-up-means-precision-not-volume.md).
 
-Sample content in this repo is MIT unless otherwise noted. The underlying idea is credited to Andrej Karpathy’s gist above.
+## Start
+
+1. Click **Use this template**, make it **private**, and delete the made-up pages.
+2. Fill in the owner section of `AGENTS.md`.
+3. Drop a document in `raw/` and tell your agent: "ingest this".
+4. When you correct it, add: "save this".
+5. Once in a while: "lint the wiki".
+
+## One folder for Claude Code and Codex
+
+* `AGENTS.md` holds the rules. Codex reads it.
+* `CLAUDE.md` has one line, `@AGENTS.md`, so Claude Code reads the same file. It can also [read AGENTS.md alone](https://code.claude.com/docs/en/memory#agents-md), but only when there is no `CLAUDE.md` in the folders above, and I have one.
+* Claude Code keeps its memory in its own folder. Point it at yours, and Codex reads the same notes:
+
+  ```bash
+  ln -s "$PWD/knowledge" ~/.claude/projects/YOUR-PROJECT/memory
+  ```
+
+  There is also [a setting](https://code.claude.com/docs/en/memory#storage-location) for that, `autoMemoryDirectory`.
+
+## What I learned
+
+* **Watch the size of the index.** Claude Code loads the first 200 lines or 25 KB of `MEMORY.md` at the start of a session. I split mine in three areas, and merge lines when one gets close.
+* **One fact per file.** Two sessions can then write at the same time, and a wrong note can be deleted alone.
+* **Keep contradictions visible.** When two sources disagree, the page shows both with their dates. See the [example](wiki/projects/demo-saas.md).
+* **Log the questions too.** They are 4 in 10 of my log entries, and the best way to see what is missing.
+* **Never store what the code already says.** It goes stale.
+
+## What I changed from Karpathy's version
+
+The `knowledge/` half, one tree for two agents, five fixed fields on top of each page, and a rule for where new files go. The rest is his: the three layers, ingest, query, lint, the index and the log.
+
+[MIT](LICENSE)
