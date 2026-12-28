@@ -43,6 +43,13 @@ Nothing goes in the root except these files and folders.
 
 ## Operations
 
+**Chat**, when `<owner>` says something new in a conversation, with no document behind it:
+
+1. Update the page it belongs to, then every other page it touches. Don't ask first. If there is no page, create it.
+2. Add `chat YYYY-MM-DD` to the page's sources.
+3. Flag what it contradicts.
+4. Update `index.md` if a page is new, then log it as an `update`.
+
 **Ingest**, when a source arrives:
 
 1. Save it in `raw/` under a name that says what it is, and add a line to `raw/README.md`.
@@ -66,7 +73,7 @@ Nothing goes in the root except these files and folders.
 
 ## Knowledge
 
-`knowledge/MEMORY.md` is loaded at the start of every session. The notes behind it are opened when they are needed.
+Every session starts with `knowledge/MEMORY.md`. Claude Code loads it by itself once its memory points here (see the README). If it isn't in your context, read it before your first answer. Open the notes behind it when they are needed.
 
 * Save a note when `<owner>` corrects you, or when you learn something the hard way that the next session would have to learn again.
 * One fact per file:

@@ -22,7 +22,7 @@ On December 23, 2026, mine holds:
 | | [wiki/](wiki) | [knowledge/](knowledge) |
 |---|---|---|
 | Holds | Facts: people, projects, decisions | How to work: my corrections, what broke, how a tool really behaves |
-| Written when | A source arrives, or a question gives an answer worth keeping | I correct an agent, or it learns something the hard way |
+| Written when | I say something new in a chat, a source arrives, or a question gives an answer worth keeping | I correct an agent, or it learns something the hard way |
 | Read | On demand, starting from [index.md](index.md) | The [index](knowledge/MEMORY.md) loads in every session, a note opens when it matters |
 
 A correction becomes a file with three parts: the rule, **why** (what happened, with the date) and **how to apply** it. The why is what lets an agent judge a case the rule didn't think of. Real ones: [a simple question gets a simple answer](knowledge/simple-question-simple-true-answer.md), [reviews say Keep, Edit or Add](knowledge/reviews-keep-edit-add-only.md), [beef up means precision](knowledge/beef-up-means-precision-not-volume.md).
@@ -31,21 +31,29 @@ A correction becomes a file with three parts: the rule, **why** (what happened, 
 
 1. Click **Use this template**, make it **private**, and delete the made-up pages.
 2. Fill in the owner section of `AGENTS.md`.
-3. Drop a document in `raw/` and tell your agent: "ingest this".
-4. When you correct it, add: "save this".
-5. Once in a while: "lint the wiki".
+3. Point Claude Code's memory at `knowledge/`. It's [one setting](#one-folder-for-claude-code-and-codex).
+4. Work as usual. Say something new in a chat, and the right page changes.
+5. Drop a document in `raw/` and tell your agent: "ingest this".
+6. When you correct it, add: "save this".
+7. Once in a while: "lint the wiki".
 
 ## One folder for Claude Code and Codex
 
 * `AGENTS.md` holds the rules. Codex reads it.
 * `CLAUDE.md` has one line, `@AGENTS.md`, so Claude Code reads the same file. It can also [read AGENTS.md alone](https://code.claude.com/docs/en/memory#agents-md), but only when there is no `CLAUDE.md` in the folders above, and I have one.
-* Claude Code keeps its memory in its own folder. Point it at yours, and Codex reads the same notes:
+* Claude Code keeps its memory in its own folder, so point it at yours. Open your copy in Claude Code and tell it:
 
-  ```bash
-  ln -s "$PWD/knowledge" ~/.claude/projects/YOUR-PROJECT/memory
+  > Set `autoMemoryDirectory` to the absolute path of `knowledge/`, in `.claude/settings.local.json`.
+
+  It asks before it writes that file. You end up with [this setting](https://code.claude.com/docs/en/memory#storage-location):
+
+  ```json
+  {
+    "autoMemoryDirectory": "/absolute/path/to/your/copy/knowledge"
+  }
   ```
 
-  There is also [a setting](https://code.claude.com/docs/en/memory#storage-location) for that, `autoMemoryDirectory`.
+  To check, open a new session and ask which notes it has in memory. Codex reads the same ones: `AGENTS.md` tells it to.
 
 ## What I learned
 
